@@ -1,79 +1,207 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nova AI</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
-
-    <!-- Sidebar -->
-    <aside class="sidebar" id="sidebar">
-        <div class="sidebar-header">
-            <div class="logo">
-                <img src="/ailogo.png" alt="Nova AI" class="logo-img">
-                <span class="logo-text">Nova AI</span>
-            </div>
-            <button class="sidebar-close" id="sidebar-close" onclick="closeSidebar()">✕</button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MalaikaChatbot - AI Assistant</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <img src="ailogo.png" alt="MalaikaChatbot" class="brand-logo" />
+        <span>MalaikaChatbot</span>
+      </a>
+      <button
+        class="menu-toggle"
+        onclick="toggleMenu()"
+        aria-label="Open navigation"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="navbar" id="navbar">
+        <a class="active" href="index.html">Home</a>
+        <a href="chatbot.html">Chatbot</a>
+        <a href="about.html">About Us</a>
+        <a href="what-we-offer.html">What We Offer</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="faq.html">FAQ</a>
+        <button class="nav-auth" onclick="openAuth('login')">Login</button>
+        <button class="nav-auth primary" onclick="openAuth('register')">
+          Register
+        </button>
+      </nav>
+      <div class="header-actions">
+        <button class="text-btn" onclick="openAuth('login')">Login</button>
+        <button class="btn primary" onclick="openAuth('register')">
+          Register
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">AI assistant for students and professionals</p>
+          <h1>MalaikaChatbot makes everyday questions feel easier to solve.</h1>
+          <p class="lead">
+            A realistic AI chatbot experience for writing, study support,
+            research planning, coding help, and quick daily productivity.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary large" href="chatbot.html">Start Chatting</a>
+            <a class="btn secondary large" href="what-we-offer.html"
+              >Explore Features</a
+            >
+          </div>
+          <div class="trust-row">
+            <span>Fast responses</span>
+            <span>Clean interface</span>
+            <span>Secure Netlify API proxy</span>
+          </div>
         </div>
-        <button class="new-chat-btn" onclick="newChat()">＋  New Chat</button>
-        <div class="sidebar-section-label">Recent</div>
-        <div class="chat-history" id="chat-history"></div>
-    </aside>
-
-    <!-- Main Area -->
-    <main class="main">
-
-        <!-- Mobile top bar -->
-        <div class="topbar">
-            <button class="hamburger" id="hamburger" onclick="openSidebar()">
-                <span></span><span></span><span></span>
-            </button>
-            <div class="topbar-logo">
-                <img src="/ailogo.png" alt="Nova AI" class="logo-img">
-                <span class="logo-text">Nova AI</span>
+        <div
+          class="dashboard-preview"
+          aria-label="MalaikaChatbot dashboard preview"
+        >
+          <div class="preview-top">
+            <div class="window-dots">
+              <span></span><span></span><span></span>
             </div>
-            <button class="new-chat-icon" onclick="newChat()" title="New Chat">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M12 5v14M5 12h14"/></svg>
-            </button>
-        </div>
-
-        <!-- Sidebar overlay (mobile) -->
-        <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
-
-        <!-- Welcome Screen -->
-        <div class="welcome" id="welcome">
-            <div class="welcome-icon"><img src="/ailogo.png" alt="Nova AI" width="64"></div>
-            <h1 class="welcome-title">Hello There!</h1>
-            <p class="welcome-sub">Your personal AI assistant. Ask me anything.</p>
-            <div class="suggestions">
-                <div class="suggestion" onclick="useSuggestion(this)">💡 Explain a complex topic simply</div>
-                <div class="suggestion" onclick="useSuggestion(this)">✍️ Help me write something</div>
-                <div class="suggestion" onclick="useSuggestion(this)">🔎 Research a subject for me</div>
-                <div class="suggestion" onclick="useSuggestion(this)">💻 Help debug my code</div>
+            <strong>MalaikaChatbot</strong>
+          </div>
+          <div class="assistant-card">
+            <img src="ai.png" alt="AI assistant" />
+            <div>
+              <small>Assistant online</small>
+              <p>Ready to help with assignments, coding, and daily planning.</p>
             </div>
+          </div>
+          <div class="message-stack">
+            <p class="chat-sample user">
+              Create a clear outline for my AI project.
+            </p>
+            <p class="chat-sample ai">
+              Sure. I will organize it into problem statement, objectives,
+              methodology, implementation, testing, and conclusion.
+            </p>
+          </div>
+          <div class="stats-grid">
+            <div><strong>24/7</strong><small>Available</small></div>
+            <div><strong>4</strong><small>Core tools</small></div>
+            <div><strong>Local</strong><small>Form storage</small></div>
+          </div>
         </div>
+      </section>
 
-        <!-- Chat Messages -->
-        <div class="chat-container" id="chat-container"></div>
-
-        <!-- Input Area -->
-        <div class="input-area">
-            <div class="input-box">
-                <textarea id="promt" placeholder="Ask anything..." rows="1"></textarea>
-                <button id="btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
-                        <path d="M3.478 2.405a.75.75 0 00-.926.94l2.432 7.905H13.5a.75.75 0 010 1.5H4.984l-2.432 7.905a.75.75 0 00.926.94 60.519 60.519 0 0018.445-8.986.75.75 0 000-1.218A60.517 60.517 0 003.478 2.405z" />
-                    </svg>
-                </button>
-            </div>
-            <p class="input-hint">AI can make mistakes. Verify important information.</p>
+      <section class="section compact-section">
+        <div class="section-heading center">
+          <p class="eyebrow">Why it feels realistic</p>
+          <h2>
+            Designed like a proper assistant product, not only a chat box.
+          </h2>
         </div>
+        <div class="feature-grid three">
+          <article class="feature-card">
+            <span class="feature-icon">01</span>
+            <h3>Useful first screen</h3>
+            <p>
+              Clear actions, product context, and an assistant preview before
+              the user starts chatting.
+            </p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">02</span>
+            <h3>Account experience</h3>
+            <p>
+              Login and registration modals give the project a complete
+              application feel.
+            </p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">03</span>
+            <h3>Separate pages</h3>
+            <p>
+              Home, About, Offers, Contact, Feedback, FAQ, and Chatbot now have
+              their own structure.
+            </p>
+          </article>
+        </div>
+      </section>
 
+      <section class="cta-band">
+        <div>
+          <p class="eyebrow">Ready when you are</p>
+          <h2>Ask MalaikaChatbot your next question.</h2>
+        </div>
+        <a class="btn primary large" href="chatbot.html">Open Chatbot</a>
+      </section>
     </main>
 
+    <footer class="site-footer">
+      <div>
+        <a class="brand footer-brand" href="index.html">
+          <img src="ailogo.png" alt="MalaikaChatbot" class="brand-logo" />
+          <span>MalaikaChatbot</span>
+        </a>
+        <p>
+          Your realistic AI assistant for study, work, writing, and coding
+          support.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="what-we-offer.html">Services</a>
+        <a href="contact.html">Contact</a>
+        <a href="faq.html">FAQ</a>
+      </div>
+    </footer>
+
+    <div
+      class="modal-overlay hidden"
+      id="auth-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="auth-title"
+    >
+      <div class="auth-modal">
+        <button class="modal-close" onclick="closeAuth()" aria-label="Close">
+          x
+        </button>
+        <p class="eyebrow" id="auth-mode-label">Welcome back</p>
+        <h2 id="auth-title">Login to MalaikaChatbot</h2>
+        <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+          <label id="name-field" class="hidden"
+            >Full name<input type="text" id="auth-name"
+          /></label>
+          <label
+            >Email address<input type="email" id="auth-email" required
+          /></label>
+          <label
+            >Password<input
+              type="password"
+              id="auth-password"
+              minlength="6"
+              required
+          /></label>
+          <button class="btn primary full" type="submit" id="auth-submit">
+            Login
+          </button>
+        </form>
+        <p class="auth-switch" id="auth-switch">
+          New here?
+          <button type="button" onclick="openAuth('register')">
+            Create an account
+          </button>
+        </p>
+        <p class="form-note" id="auth-note"></p>
+      </div>
+    </div>
+
     <script src="script.js"></script>
-</body>
+  </body>
 </html>

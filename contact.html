@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - MalaikaChatbot</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html"><img src="ailogo.png" alt="MalaikaChatbot" class="brand-logo"><span>MalaikaChatbot</span></a>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open navigation"><span></span><span></span><span></span></button>
+        <nav class="navbar" id="navbar"><a href="index.html">Home</a><a href="chatbot.html">Chatbot</a><a href="about.html">About Us</a><a href="what-we-offer.html">What We Offer</a><a class="active" href="contact.html">Contact Us</a><a href="feedback.html">Feedback</a><a href="faq.html">FAQ</a><button class="nav-auth" onclick="openAuth('login')">Login</button><button class="nav-auth primary" onclick="openAuth('register')">Register</button></nav>
+        <div class="header-actions"><button class="text-btn" onclick="openAuth('login')">Login</button><button class="btn primary" onclick="openAuth('register')">Register</button></div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <p class="eyebrow">Contact Us</p>
+            <h1>Have a question about MalaikaChatbot?</h1>
+            <p class="lead">Send your details and message. This static version saves contact entries in your browser.</p>
+        </section>
+        <section class="section form-page">
+            <div class="contact-info">
+                <h2>Let us know what you need.</h2>
+                <p>Use this page for support, project questions, improvement ideas, or chatbot feedback.</p>
+                <div class="info-card"><strong>Email</strong><span>support@malaikachatbot.local</span></div>
+                <div class="info-card"><strong>Response</strong><span>Usually within 24 hours for demo purposes.</span></div>
+            </div>
+            <form class="site-form" onsubmit="handleContact(event)">
+                <label>Full name<input type="text" id="contact-name" required></label>
+                <label>Email address<input type="email" id="contact-email" required></label>
+                <label>Message<textarea id="contact-message" rows="5" required></textarea></label>
+                <button class="btn primary" type="submit">Send Message</button>
+                <p class="form-note" id="contact-note"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer"><div><a class="brand footer-brand" href="index.html"><img src="ailogo.png" alt="MalaikaChatbot" class="brand-logo"><span>MalaikaChatbot</span></a><p>Your realistic AI assistant for study, work, writing, and coding support.</p></div><div class="footer-links"><a href="about.html">About</a><a href="what-we-offer.html">Services</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a></div></footer>
+    <div class="modal-overlay hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title"><div class="auth-modal"><button class="modal-close" onclick="closeAuth()" aria-label="Close">x</button><p class="eyebrow" id="auth-mode-label">Welcome back</p><h2 id="auth-title">Login to MalaikaChatbot</h2><form id="auth-form" onsubmit="handleAuthSubmit(event)"><label id="name-field" class="hidden">Full name<input type="text" id="auth-name"></label><label>Email address<input type="email" id="auth-email" required></label><label>Password<input type="password" id="auth-password" minlength="6" required></label><button class="btn primary full" type="submit" id="auth-submit">Login</button></form><p class="auth-switch" id="auth-switch">New here? <button type="button" onclick="openAuth('register')">Create an account</button></p><p class="form-note" id="auth-note"></p></div></div>
+    <script src="script.js"></script>
+</body>
+</html>

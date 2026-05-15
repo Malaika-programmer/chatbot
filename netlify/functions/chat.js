@@ -4,6 +4,7 @@ exports.handler = async (event) => {
     }
 
     const API_KEY = process.env.OPENROUTER_API_KEY;
+    const MODEL = process.env.OPENROUTER_MODEL || "openrouter/free";
     if (!API_KEY) {
         return {
             statusCode: 500,
@@ -22,17 +23,20 @@ exports.handler = async (event) => {
     try {
         const nodeFetch = globalThis.fetch ?? require("node-fetch");
 
-        const response = await nodeFetch("https://openrouter.ai/api/v1/chat/completions", {
+        const response = await nodeFetch("", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
                 "Authorization": `Bearer ${API_KEY}`,
                 "HTTP-Referer": event.headers["referer"] || event.headers["origin"] || "https://netlify.app"
             },
-            body: JSON.stringify({ model: "openrouter/free", messages })
+            body: JSON.stringify({ model: MODEL, messages })
         });
 
         const data = await response.json();
+        if (data?.error?.message?.toLowerCase().includes("user not found")) {
+            data.error.message = "OpenRouter API key is invalid or disconnected. Create a new key and set OPENROUTER_API_KEY in Netlify environment variables.";
+        }
 
         return {
             statusCode: response.status,
