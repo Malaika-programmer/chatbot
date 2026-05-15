@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot - MalaikaChatbot</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html"><img src="ailogo.png" alt="MalaikaChatbot" class="brand-logo"><span>MalaikaChatbot</span></a>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open navigation"><span></span><span></span><span></span></button>
+        <nav class="navbar" id="navbar">
+            <a href="index.html">Home</a>
+            <a class="active" href="chatbot.html">Chatbot</a>
+            <a href="about.html">About Us</a>
+            <a href="what-we-offer.html">What We Offer</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="feedback.html">Feedback</a>
+            <a href="faq.html">FAQ</a>
+            <button class="nav-auth" onclick="openAuth('login')">Login</button>
+            <button class="nav-auth primary" onclick="openAuth('register')">Register</button>
+        </nav>
+        <div class="header-actions"><button class="text-btn" onclick="openAuth('login')">Login</button><button class="btn primary" onclick="openAuth('register')">Register</button></div>
+    </header>
+
+    <main>
+        <section class="page-hero chat-hero">
+            <p class="eyebrow">Live assistant</p>
+            <h1>Chat with MalaikaChatbot</h1>
+            <p class="lead">Ask questions, create drafts, debug code, summarize ideas, and get structured support.</p>
+        </section>
+
+        <section class="chat-layout">
+            <aside class="chat-rail">
+                <button class="btn primary full" onclick="newChat()">+ New Chat</button>
+                <div class="profile-box">
+                    <img src="user.png" alt="User profile">
+                    <div>
+                        <strong id="auth-status">Guest user</strong>
+                        <small>Login to personalize chat</small>
+                    </div>
+                </div>
+                <div>
+                    <p class="rail-label">Recent chats</p>
+                    <div class="chat-history" id="chat-history"></div>
+                </div>
+            </aside>
+
+            <div class="chat-panel">
+                <div class="welcome" id="welcome">
+                    <div class="welcome-icon"><img src="ailogo.png" alt="MalaikaChatbot"></div>
+                    <h2 class="welcome-title">How can I help today?</h2>
+                    <p class="welcome-sub">Choose a prompt or write your own message.</p>
+                    <div class="suggestions">
+                        <button class="suggestion" onclick="useSuggestion(this)">Explain a complex topic simply</button>
+                        <button class="suggestion" onclick="useSuggestion(this)">Help me write an assignment outline</button>
+                        <button class="suggestion" onclick="useSuggestion(this)">Research a subject for me</button>
+                        <button class="suggestion" onclick="useSuggestion(this)">Help debug my code</button>
+                    </div>
+                </div>
+
+                <div class="chat-container" id="chat-container"></div>
+
+                <div class="input-area">
+                    <div class="input-box">
+                        <textarea id="promt" placeholder="Ask MalaikaChatbot anything..." rows="1"></textarea>
+                        <button id="btn" aria-label="Send message">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M3.478 2.405a.75.75 0 00-.926.94l2.432 7.905H13.5a.75.75 0 010 1.5H4.984l-2.432 7.905a.75.75 0 00.926.94 60.519 60.519 0 0018.445-8.986.75.75 0 000-1.218A60.517 60.517 0 003.478 2.405z" /></svg>
+                        </button>
+                    </div>
+                    <p class="input-hint">AI can make mistakes. Verify important information.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div><a class="brand footer-brand" href="index.html"><img src="ailogo.png" alt="MalaikaChatbot" class="brand-logo"><span>MalaikaChatbot</span></a><p>Your realistic AI assistant for study, work, writing, and coding support.</p></div>
+        <div class="footer-links"><a href="about.html">About</a><a href="what-we-offer.html">Services</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a></div>
+    </footer>
+
+    <div class="modal-overlay hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <div class="auth-modal">
+            <button class="modal-close" onclick="closeAuth()" aria-label="Close">x</button>
+            <p class="eyebrow" id="auth-mode-label">Welcome back</p>
+            <h2 id="auth-title">Login to MalaikaChatbot</h2>
+            <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+                <label id="name-field" class="hidden">Full name<input type="text" id="auth-name"></label>
+                <label>Email address<input type="email" id="auth-email" required></label>
+                <label>Password<input type="password" id="auth-password" minlength="6" required></label>
+                <button class="btn primary full" type="submit" id="auth-submit">Login</button>
+            </form>
+            <p class="auth-switch" id="auth-switch">New here? <button type="button" onclick="openAuth('register')">Create an account</button></p>
+            <p class="form-note" id="auth-note"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

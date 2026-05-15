@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - MalaikaChatbot</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html"><img src="ailogo.png" alt="MalaikaChatbot" class="brand-logo"><span>MalaikaChatbot</span></a>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open navigation"><span></span><span></span><span></span></button>
+        <nav class="navbar" id="navbar">
+            <a href="index.html">Home</a><a href="chatbot.html">Chatbot</a><a class="active" href="about.html">About Us</a><a href="what-we-offer.html">What We Offer</a><a href="contact.html">Contact Us</a><a href="feedback.html">Feedback</a><a href="faq.html">FAQ</a><button class="nav-auth" onclick="openAuth('login')">Login</button><button class="nav-auth primary" onclick="openAuth('register')">Register</button>
+        </nav>
+        <div class="header-actions"><button class="text-btn" onclick="openAuth('login')">Login</button><button class="btn primary" onclick="openAuth('register')">Register</button></div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <p class="eyebrow">About Us</p>
+            <h1>We built MalaikaChatbot to make AI support feel clear, useful, and human-friendly.</h1>
+            <p class="lead">The project focuses on a realistic chatbot interface with practical pages, simple account flow, clean navigation, and helpful AI-powered conversations.</p>
+        </section>
+
+        <section class="section split-content">
+            <div class="media-panel"><img src="ailogo.png" alt="MalaikaChatbot logo"></div>
+            <div>
+                <p class="eyebrow">Our approach</p>
+                <h2>Simple design, practical intelligence.</h2>
+                <p>MalaikaChatbot is made for students, developers, and professionals who need quick guidance without a complicated interface. The assistant can support writing, research planning, learning explanations, and coding help through a focused chat experience.</p>
+                <p>The website now works like a complete product with separate pages, navbar, footer, authentication UI, contact forms, and a dedicated chatbot page.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div><a class="brand footer-brand" href="index.html"><img src="ailogo.png" alt="MalaikaChatbot" class="brand-logo"><span>MalaikaChatbot</span></a><p>Your realistic AI assistant for study, work, writing, and coding support.</p></div>
+        <div class="footer-links"><a href="about.html">About</a><a href="what-we-offer.html">Services</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a></div>
+    </footer>
+
+    <div class="modal-overlay hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <div class="auth-modal"><button class="modal-close" onclick="closeAuth()" aria-label="Close">x</button><p class="eyebrow" id="auth-mode-label">Welcome back</p><h2 id="auth-title">Login to MalaikaChatbot</h2><form id="auth-form" onsubmit="handleAuthSubmit(event)"><label id="name-field" class="hidden">Full name<input type="text" id="auth-name"></label><label>Email address<input type="email" id="auth-email" required></label><label>Password<input type="password" id="auth-password" minlength="6" required></label><button class="btn primary full" type="submit" id="auth-submit">Login</button></form><p class="auth-switch" id="auth-switch">New here? <button type="button" onclick="openAuth('register')">Create an account</button></p><p class="form-note" id="auth-note"></p></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
