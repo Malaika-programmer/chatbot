@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 [build]
   functions = "netlify/functions"
   publish = "."
@@ -7,3 +8,14 @@
 
 [build.environment]
   NODE_VERSION = "18"
+=======
+[build]
+  functions = "netlify/functions"
+  publish = "."
+
+[functions]
+  node_bundler = "esbuild"
+
+[build.environment]
+  NODE_VERSION = "18"
+>>>>>>> 7b7beb28e2ba8400b211e5a89fa33084d298500f

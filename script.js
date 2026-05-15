@@ -15,8 +15,16 @@ const authPassword = document.querySelector("#auth-password");
 const authNote = document.querySelector("#auth-note");
 const authStatus = document.querySelector("#auth-status");
 
+<<<<<<< HEAD
 const IS_FILE_PREVIEW = location.protocol === "file:";
 const API_URL = "/.netlify/functions/chat";
+=======
+const IS_LOCAL = location.hostname === "localhost" || location.hostname === "127.0.0.1" || location.protocol === "file:";
+const API_URL = IS_LOCAL
+    ? "https://openrouter.ai/api/v1/chat/completions"
+    : "/.netlify/functions/chat";
+const LOCAL_API_KEY = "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";
+>>>>>>> 7b7beb28e2ba8400b211e5a89fa33084d298500f
 
 const conversationHistory = [];
 let authMode = "login";
@@ -84,6 +92,7 @@ function addToHistory(text) {
     chatHistory.prepend(item);
 }
 
+<<<<<<< HEAD
 function getErrorMessage(data, status) {
     const message = data?.error?.message || "No response received. Please try again.";
     const lowerMessage = message.toLowerCase();
@@ -103,6 +112,8 @@ function getErrorMessage(data, status) {
     return message;
 }
 
+=======
+>>>>>>> 7b7beb28e2ba8400b211e5a89fa33084d298500f
 async function getApiResponse(userMessage, isRetry = false) {
     if (!isRetry) {
         conversationHistory.push({ role: "user", content: userMessage });
@@ -112,12 +123,24 @@ async function getApiResponse(userMessage, isRetry = false) {
     const typingBox = showTypingIndicator();
 
     try {
+<<<<<<< HEAD
         if (IS_FILE_PREVIEW) {
             throw new Error("FILE_PREVIEW");
         }
 
         const headers = { "Content-Type": "application/json" };
         const body = JSON.stringify({ messages: conversationHistory });
+=======
+        const headers = { "Content-Type": "application/json" };
+        if (IS_LOCAL) {
+            headers.Authorization = `Bearer ${LOCAL_API_KEY}`;
+            headers["HTTP-Referer"] = window.location.href;
+        }
+
+        const body = IS_LOCAL
+            ? JSON.stringify({ model: "openrouter/free", messages: conversationHistory })
+            : JSON.stringify({ messages: conversationHistory });
+>>>>>>> 7b7beb28e2ba8400b211e5a89fa33084d298500f
 
         const response = await fetch(API_URL, {
             method: "POST",
@@ -125,6 +148,7 @@ async function getApiResponse(userMessage, isRetry = false) {
             body
         });
 
+<<<<<<< HEAD
         const responseText = await response.text();
         let data;
         try {
@@ -138,6 +162,9 @@ async function getApiResponse(userMessage, isRetry = false) {
                 }
             };
         }
+=======
+        const data = await response.json();
+>>>>>>> 7b7beb28e2ba8400b211e5a89fa33084d298500f
         typingBox.remove();
 
         if (response.status === 429) {
@@ -160,7 +187,11 @@ async function getApiResponse(userMessage, isRetry = false) {
         btn.disabled = false;
 
         if (data.error) {
+<<<<<<< HEAD
             appendMessage(`Error: ${getErrorMessage(data, response.status)}`, "ai");
+=======
+            appendMessage(`Error: ${data.error.message}`, "ai");
+>>>>>>> 7b7beb28e2ba8400b211e5a89fa33084d298500f
             return;
         }
 
@@ -175,11 +206,15 @@ async function getApiResponse(userMessage, isRetry = false) {
         typingBox.remove();
         btn.disabled = false;
         console.error("API Error:", error);
+<<<<<<< HEAD
         if (error.message === "FILE_PREVIEW") {
             appendMessage(`Error: ${getErrorMessage(null, 0)}`, "ai");
             return;
         }
         appendMessage("Sorry, something went wrong. Please make sure the Netlify chat function is running.", "ai");
+=======
+        appendMessage("Sorry, something went wrong. Please try again.", "ai");
+>>>>>>> 7b7beb28e2ba8400b211e5a89fa33084d298500f
     }
 }
 
